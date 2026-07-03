@@ -4,31 +4,17 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.github.suryakiran589.student_management.model.Student;
+import com.github.suryakiran589.student_management.entity.Student;
+import com.github.suryakiran589.student_management.repository.StudentRepository;
 @Service
 public class StudentService {
-    private List<Student> students = new ArrayList<>();
-    public StudentService() {
+     private final StudentRepository studentRepository;
 
-    students.add(new Student(1L, "Surya"));
-    students.add(new Student(2L, "Ram"));
-    students.add(new Student(3L, "Krishna"));
-}
-    public List<Student> getStudents(){
-        return students;
-    }
-    public Student getStudentById(Long id) {
-
-    for (Student student : students) {
-        if (student.getId().equals(id)) {
-            return student;
-        }
+    public StudentService(StudentRepository studentRepository) {
+        this.studentRepository = studentRepository;
     }
 
-    return null;
-}
-    public String createStudent(Student student){
-        students.add(student);
-        return "successfully added student";
+    public Student saveStudent(Student student) {
+        return studentRepository.save(student);
     }
 }

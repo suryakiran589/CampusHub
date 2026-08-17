@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import com.github.suryakiran589.student_management.dto.StudentRequestDTO;
+import com.github.suryakiran589.student_management.dto.StudentResponseDTO;
 import com.github.suryakiran589.student_management.entity.Student;
 import com.github.suryakiran589.student_management.exception.StudentNotFoundException;
 import com.github.suryakiran589.student_management.repository.StudentRepository;
@@ -17,10 +19,21 @@ public class StudentService {
 
     public StudentService(StudentRepository studentRepository) {
         this.studentRepository = studentRepository;
+        
     }
 
-    public Student saveStudent(Student student) {
-        return studentRepository.save(student);
+    public StudentResponseDTO saveStudent(StudentRequestDTO studentRequestDTO) {
+        Student student = new Student();
+        student.setAge(studentRequestDTO.getAge());
+        student.setName(studentRequestDTO.getName());
+        student.setEmail(studentRequestDTO.getEmail());
+        Student createdStudent = studentRepository.save(student);
+        StudentResponseDTO studentResponseDTO = new StudentResponseDTO();
+        studentResponseDTO.setName(createdStudent.getName());
+        studentResponseDTO.setId(createdStudent.getId());
+        studentResponseDTO.setEmail(createdStudent.getEmail());
+        studentResponseDTO.setAge(createdStudent.getAge());
+        return studentResponseDTO;
     }
 
     public List<Student> getAllStudents() {

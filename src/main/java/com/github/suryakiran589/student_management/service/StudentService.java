@@ -2,8 +2,7 @@ package com.github.suryakiran589.student_management.service;
 
 import org.springframework.stereotype.Service;
 
-import java.rmi.StubNotFoundException;
-import java.util.ArrayList;
+
 import java.util.List;
 import java.util.Optional;
 

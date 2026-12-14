@@ -3,13 +3,15 @@ package com.github.suryakiran589.student_management.service;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
 import com.github.suryakiran589.student_management.dto.CourseRequestDTO;
 import com.github.suryakiran589.student_management.dto.CourseResponseDTO;
 import com.github.suryakiran589.student_management.entity.Course;
 import com.github.suryakiran589.student_management.exception.CourseNotFoundException;
-import com.github.suryakiran589.student_management.exception.StudentNotFoundException;
 import com.github.suryakiran589.student_management.repository.CourseRepository;
 
+@Service
 public class CourseService {
             private final CourseRepository courseRepository;
 

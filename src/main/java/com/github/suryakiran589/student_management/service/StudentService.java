@@ -1,5 +1,8 @@
 package com.github.suryakiran589.student_management.service;
 
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 
@@ -35,12 +38,32 @@ public class StudentService {
         return studentResponseDTO;
     }
 
-    public List<Student> getAllStudents() {
-        return studentRepository.findAll();
-    }
-    public Optional<Student> getStudentById(Long id){
-        return studentRepository.findById(id);
-    }
+    public Page<StudentResponseDTO> getAllStudents(Pageable pageable) {
+    Page<Student> students = studentRepository.findAll(pageable);
+
+    return students.map(student -> {
+        StudentResponseDTO dto = new StudentResponseDTO();
+
+        dto.setId(student.getId());
+        dto.setName(student.getName());
+        dto.setEmail(student.getEmail());
+        dto.setAge(student.getAge());
+
+        return dto;
+    });
+}
+    public StudentResponseDTO getStudentById(Long id) {
+    Student student = studentRepository.findById(id)
+        .orElseThrow(() -> new StudentNotFoundException(id));
+
+    StudentResponseDTO dto = new StudentResponseDTO();
+    dto.setId(student.getId());
+    dto.setName(student.getName());
+    dto.setEmail(student.getEmail());
+    dto.setAge(student.getAge());
+
+    return dto;
+}
     public void deleteStudentById(Long id){
         if(studentRepository.findById(id).isEmpty())
         {

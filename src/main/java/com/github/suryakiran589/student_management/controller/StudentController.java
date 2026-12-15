@@ -2,6 +2,9 @@ package com.github.suryakiran589.student_management.controller;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -34,12 +37,13 @@ public class StudentController {
         return studentService.saveStudent(student);
     }
     @GetMapping
-    public List<Student> getAllStudents(){
-        return studentService.getAllStudents();
-    }
+    public Page<StudentResponseDTO> getAllStudents(
+        @PageableDefault(size = 10, sort = "id") Pageable pageable) {
+    return studentService.getAllStudents(pageable);
+}
     @GetMapping("/{id}")
-    public Student getStudentById(@PathVariable Long id){
-        return studentService.getStudentById(id).orElseThrow(() -> new StudentNotFoundException(id));
+    public StudentResponseDTO getStudentById(@PathVariable Long id){
+        return studentService.getStudentById(id);
     }
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteStudentById(@PathVariable Long id){

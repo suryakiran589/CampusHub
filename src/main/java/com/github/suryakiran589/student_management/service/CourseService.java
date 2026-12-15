@@ -2,7 +2,10 @@ package com.github.suryakiran589.student_management.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.github.suryakiran589.student_management.dto.CourseRequestDTO;
@@ -39,10 +42,9 @@ public class CourseService {
         courseResponseDTO.setCredits(createdCourse.getCredits());
         return courseResponseDTO;
     }
-    public List<CourseResponseDTO> getAllCourses(){
-        List<Course> courses = courseRepository.findAll();
-        List<CourseResponseDTO> courseResponseDTOs = new ArrayList<>();
-        for(Course course:courses){
+    public Page<CourseResponseDTO>  getAllCourses(Pageable pageable){
+        Page<Course> courses = courseRepository.findAll(pageable);
+        Page<CourseResponseDTO> courseResponseDTOs = courses.map((Course course) -> {
             CourseResponseDTO courseResponseDTO = new CourseResponseDTO();
              courseResponseDTO.setId(course.getId());
         courseResponseDTO.setActive(course.getActive());
@@ -52,8 +54,10 @@ public class CourseService {
         courseResponseDTO.setDepartment(course.getDepartment());
         courseResponseDTO.setDescription(course.getDescription());
         courseResponseDTO.setCredits(course.getCredits());
-        courseResponseDTOs.add(courseResponseDTO);
-        }
+        // courseResponseDTOs.add(courseResponseDTO);
+        return courseResponseDTO;
+        });
+        
         return courseResponseDTOs;
     }
     public CourseResponseDTO getCourseById(Long id){

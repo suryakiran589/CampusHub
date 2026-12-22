@@ -9,6 +9,7 @@ import java.util.Date;
 import javax.crypto.SecretKey;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import com.github.suryakiran589.student_management.entity.User;
@@ -50,8 +51,8 @@ public class JwtService {
             .getSubject();
 }
 
-public boolean isTokenValid(String token, User user) {
+public boolean isTokenValid(String token, UserDetails userDetails) {
     String email = extractEmail(token);
-    return email.equals(user.getEmail());
+    return email.equals(userDetails.getUsername());
 }
 }

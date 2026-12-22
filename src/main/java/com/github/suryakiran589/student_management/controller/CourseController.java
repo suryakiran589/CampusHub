@@ -20,8 +20,10 @@ import com.github.suryakiran589.student_management.dto.CourseRequestDTO;
 import com.github.suryakiran589.student_management.dto.CourseResponseDTO;
 import com.github.suryakiran589.student_management.service.CourseService;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/courses")
 public class CourseController {

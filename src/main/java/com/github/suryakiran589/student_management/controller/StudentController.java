@@ -21,8 +21,10 @@ import com.github.suryakiran589.student_management.entity.Student;
 import com.github.suryakiran589.student_management.exception.StudentNotFoundException;
 import com.github.suryakiran589.student_management.service.StudentService;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/students")
 public class StudentController {

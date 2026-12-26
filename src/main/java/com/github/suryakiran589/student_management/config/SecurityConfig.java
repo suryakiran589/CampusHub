@@ -58,7 +58,9 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
                 "/swagger-ui.html",
                 "/v3/api-docs/**"
             ).permitAll()
-            .requestMatchers(HttpMethod.DELETE, "/courses/**").hasRole("ADMIN")
+            .requestMatchers(HttpMethod.DELETE, "/courses/**","/students/**").hasRole("ADMIN")
+            .requestMatchers(HttpMethod.POST, "/courses/**","/students/**").hasRole("ADMIN")
+            .requestMatchers(HttpMethod.PUT, "/courses/**","/students/**").hasRole("ADMIN")
             .anyRequest().authenticated()
         )
 

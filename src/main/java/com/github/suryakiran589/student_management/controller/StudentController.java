@@ -53,7 +53,7 @@ public class StudentController {
          return ResponseEntity.ok("Student deleted successfully.");
     }
     @PutMapping("/{id}")
-    public ResponseEntity<String> updateStudentById(@PathVariable Long id,@RequestBody Student studentUpdateData){
+    public ResponseEntity<String> updateStudentById(@PathVariable Long id,@Valid @RequestBody StudentRequestDTO studentUpdateData){
         studentService.updateStudentById(id,studentUpdateData);
         return ResponseEntity.ok("Student updated successfully");
     }

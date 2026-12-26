@@ -71,7 +71,7 @@ public class StudentService {
         }
          studentRepository.deleteById(id);
     }
-    public void updateStudentById(Long id,Student studentUpdateData){
+    public void updateStudentById(Long id,StudentRequestDTO studentUpdateData){
         Student student =  studentRepository.findById(id).orElseThrow(() -> new StudentNotFoundException(id));
         student.setAge(studentUpdateData.getAge());
         student.setEmail(studentUpdateData.getEmail());
